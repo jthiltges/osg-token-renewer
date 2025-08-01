@@ -1,6 +1,7 @@
 #!/bin/bash
 
 eval $(oidc-agent) >/dev/null
+sleep 1 # let the agent start
 "$(dirname "$0")"/osg-token-renewer
 oidc-agent -k >/dev/null
 

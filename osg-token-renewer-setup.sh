@@ -70,6 +70,7 @@ fi
 
 eval $(oidc-agent)
 trap cleanup EXIT
+sleep 1 # let the agent start
 
 oidc-gen -w device $manual --pw-cmd="cat <&$pwfd" "$client_name"
 
